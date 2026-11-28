@@ -4,6 +4,37 @@
 
 const EDITIONS = [
   {
+    id: "edition-3",
+    version: "3.0",
+    title: "The State of the Model Context Protocol — Edition 3",
+    short: "Edition 3",
+    asOf: "2026-11-28",
+    dateLabel: "November 28, 2026",
+    pages: 29,
+    sources: 231,
+    status: "current",
+    gradWord: "measured.",
+    lead:
+      "Seven weeks after edition 2, the protocol held still — and the ecosystem sprinted around it. The official registry nearly doubled to 76,702 servers; the release process was rebuilt around a six-month calendar (first release: March 30, 2027); the Events extension was ratified; and the security community started measuring MCP servers the way it measures web servers.",
+    summary:
+      "The 2026-07-28 stateless specification remains current — by design. SEP-3398 replaced the one-off December target with a permanent six-month cycle (last Tuesday of March and September), naming release managers and moving the next release to March 30, 2027. The official registry, still labeled preview, holds 76,702 latest-version servers per this edition's own census (75,551 active / 1,151 deprecated; 768 pages) — +86% in 50 days, with October the largest month ever. The Agentic AI Foundation grew to ten hosted projects and ~305 members; the IETF chartered the agentproto working group with MCP and A2A named as carry-layer protocols; the Skills and Events extensions reached beta with four Tier-1 SDKs shipping them; ChatGPT folded Developer Mode out of its flow (full MCP gated to Business/Enterprise/Edu; Pro read/fetch only); and security pressure stayed high: an Inspector advisory wave (two critical RCEs), thirty advisories across the official servers, LiteLLM's fourth KEV entry, and the JLS fix-propagation study publishing its named delinquents on schedule.",
+    highlights: [
+      ["Registry: 41,183 → 76,702 in 50 days", "own census (768 pages), +86%; four independent walks agree within ~1%; October's 16,156 first-publishes beat the first ten months combined"],
+      ["Release calendar ratified", "SEP-3398 (7-0): six-month cycle, last Tuesday of March and September; 2027-03-30 next; release managers named (Soria Parra + Delimarsky primary, Chang secondary)"],
+      ["AAIF doubles its roster", "ten hosted projects including Agent Skills (Anthropic), Open Responses (OpenAI), OpenEnv (Hugging Face), OpenSandbox (Alibaba); ~305 members; MCPA certification live"],
+      ["Events ratified (SEP-3415)", "poll / push / signed-webhook delivery; a server MUST NOT grant ttlMs:null unless the client asked — the structural answer to the 'subscription as credential' critique"],
+      ["The gateway category shipped", "Azure AI Gateway, Kong 2.2, Red Hat Connectivity Link, Zenity, Island, Solo.io kagent — all GA in November; AWS WAF now inspects MCP traffic"],
+      ["Security: named and measured", "Inspector nine-advisory wave (two critical RCEs) plus the Nov 4-5 trio; JLS published its named delinquents on schedule, then showed 22/24 mirrors still unfixed; LiteLLM's fourth KEV entry"],
+    ],
+    verification: [
+      "Adversarial review re-fetched 45+ sources and probed the registry API directly (page cap, cursor semantics, ignored status filter); every re-measurable headline number matched exactly.",
+      "Census triangulated: our 76,702 vs gravity.fast 76,496 same day vs mcpcensus 76,689 vs ProtocolProbe 75,885 — four independent walks within ~1%.",
+      "231 sources; 527 citations; zero orphans (scripted); 228/231 URLs returned HTTP 200; 13 verifier corrections plus 5 review fixes (1 MAJOR: Google's Feb 1, 2027 Workspace enforcement deadline restored).",
+    ],
+    pdf: "https://raw.githubusercontent.com/dspachos/state-of-mcp-report/main/state-of-mcp-whitepaper.pdf",
+    pdfFile: "state-of-mcp-whitepaper.pdf",
+  },
+  {
     id: "edition-2",
     version: "2.0",
     title: "The State of the Model Context Protocol — Edition 2",
@@ -12,7 +43,7 @@ const EDITIONS = [
     dateLabel: "October 9, 2026",
     pages: 27,
     sources: 169,
-    status: "current",
+    status: "superseded",
     gradWord: "measured.",
     lead:
       "Twenty-three months in, the protocol layer has settled — and everything interesting moved up the stack. The stateless 2026-07-28 spec holds on a firm six-month cadence; the registry crossed 41,000 servers while still labeled preview; one foundation now hosts the whole agentic stack; and security finally got measured the way production software gets measured.",
